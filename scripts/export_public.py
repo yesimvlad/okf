@@ -1,71 +1,169 @@
 #!/usr/bin/env python3
-"""Export a fresh verified public consumer pack; never promote drafts."""
+"""Export policy-filtered OKF 0.3; preview is explicitly not publishable."""
 import argparse
 from datetime import datetime, timezone
 import json
+import os
 from pathlib import Path
-import re
+import shutil
 import sys
+import tempfile
+from urllib.parse import quote, urlsplit
 
 import yaml
-from validate import inspect, link_target, timestamp
+from markdown_links import destinations, rewrite
+from okf import current_verifications, freshness, items, path_fields, trust_tier
+from validate import inspect, link_target, split_document, timestamp
 
-def eligible(meta, now):
-    return (meta.get('audience') == 'public' and meta.get('status') == 'stable'
-            and bool(meta.get('verified')) and not meta.get('review_required')
-            and bool(meta.get('stale_after')) and timestamp(meta['stale_after']) > now)
 
-def export(root, out, now=None):
-    root,out = root.resolve(),out.resolve()
+def exclusion_reasons(meta, now, preview=False):
+    reasons = []
+    if meta.get('audience') != 'public': reasons.append('audience')
+    if meta.get('status') != 'stable': reasons.append('status')
+    if not current_verifications(meta): reasons.append('no-current-verification')
+    if meta.get('review_required'): reasons.append('review-required')
+    state = freshness(meta, now)
+    if state != 'fresh' and not (preview and state == 'stale'): reasons.append(state)
+    return reasons
+
+
+def eligible(meta, now, preview=False):
+    return not exclusion_reasons(meta, now, preview)
+
+
+def relative_target(source_rel, target_rel, fragment='', query=''):
+    value = quote(os.path.relpath(target_rel, Path(source_rel).parent).replace(os.sep, '/'), safe='/')
+    if query: value += '?' + query
+    if fragment: value += '#' + fragment
+    return value
+
+
+def export(root, out, now=None, preview=False):
+    root, out = root.resolve(), out.resolve()
     now = now or datetime.now(timezone.utc)
-    errors,_,records = inspect(root,now)
+    errors, _, records = inspect(root, now)
     if errors: raise ValueError('source validation failed: ' + '; '.join(errors))
     if out == root or root.is_relative_to(out): raise ValueError('unsafe export destination')
+    if out.is_relative_to(root) and out.relative_to(root).parts[0] != 'dist':
+        raise ValueError('in-source export must be under dist/')
     if out.exists() and any(out.iterdir()): raise ValueError('destination must be absent or empty')
-    selected = {rel:(meta,body) for rel,(meta,body) in records.items() if eligible(meta,now)}
-    if not selected: raise ValueError('no fresh verified public concepts to export')
-    out.mkdir(parents=True,exist_ok=True)
-    for rel,(meta,body) in selected.items():
-        source = root/rel
-        def rewrite(m):
-            label,value = m.group(1),m.group(2)
-            target = link_target(root,source,value)
-            if target is None: return m.group(0)
-            dest = target.relative_to(root).as_posix()
-            if dest in selected: return m.group(0)
-            resource = records.get(dest,({},''))[0].get('resource')
-            return f'[{label}]({resource})' if resource else label
-        body = re.sub(r'\[([^\]\n]+)\]\(([^)\n]+)\)',rewrite,body)
-        target = out/rel
-        target.parent.mkdir(parents=True,exist_ok=True)
-        target.write_text('---\n'+yaml.safe_dump(meta,sort_keys=False,allow_unicode=True).strip()+'\n---\n'+body.strip()+'\n')
-    primary = 'markets/en.md' if 'markets/en.md' in selected else None
-    index = '---\nokf_version: "0.2"\n'
-    if primary:
-        index += 'primary_language: "en"\nprimary_reference: "markets/en.md"\n'
-    index += '---\n\n# Yesim verified public consumer pack\n\n'
-    index += 'Snapshot of reviewed public records. Current official product terms control. Draft, internal-editorial, reference-only and stale records are excluded.\n\n'
-    if primary:
-        index += '[Start with the primary English product reference](markets/en.md). Current purchased conditions and sourced local exceptions control.\n\n'
-    index += '\n'.join(f'- [{meta["title"]}]({rel})' for rel,(meta,_) in sorted(selected.items()))+'\n'
-    (out/'index.md').write_text(index)
-    manifest = {'generated_at':now.isoformat(),'included':sorted(selected),'excluded':sorted(set(records)-set(selected))}
-    if primary:
-        manifest.update(primary_language='en', primary_reference=primary)
-    (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
-    errors,_,_ = inspect(out,now)
-    if errors: raise ValueError('export validation failed: '+'; '.join(errors))
+    selected = {rel: (meta, body) for rel, (meta, body) in records.items() if eligible(meta, now, preview)}
+    if not selected:
+        raise ValueError('no fresh verified public concepts to export; recheck sources or use --preview for non-publishable inspection')
+    assets = set()
+    root_meta, _ = split_document((root / 'index.md').read_text(encoding='utf-8'))
+    # A relative root license is a bundle asset, not a license for upstream spec only.
+    license_value = (root_meta or {}).get('license')
+    if isinstance(license_value, str):
+        license_path = link_target(root, root / 'index.md', license_value)
+        if license_path is not None and license_path.is_file():
+            assets.add(license_path.relative_to(root).as_posix())
+    directories = {str(Path(rel).parent) for rel in selected}
+    for directory in list(directories):
+        directories.update(str(p) for p in Path(directory).parents)
+    index_paths = {str(Path(d)/'index.md') for d in directories}
+
+    def replacement(rel):
+        seen = set()
+        while rel in records and rel not in seen:
+            seen.add(rel)
+            meta = records[rel][0]
+            if meta.get('status') != 'deprecated' or not meta.get('superseded_by'): break
+            target = link_target(root, root / rel, meta['superseded_by'])
+            if target is None: return meta['superseded_by']
+            rel = target.relative_to(root).as_posix()
+            if rel in selected: return rel
+        return None
+
+    def dependency(source_rel, value, metadata=False):
+        target = link_target(root, root / source_rel, value)
+        if target is None: return value
+        rel = target.relative_to(root).as_posix()
+        parsed = urlsplit(value)
+        if rel in selected:
+            return relative_target(source_rel, rel, parsed.fragment, parsed.query)
+        moved = replacement(rel)
+        if moved:
+            return moved if urlsplit(moved).scheme else relative_target(source_rel, moved, parsed.fragment, parsed.query)
+        resource = records.get(rel, ({}, ''))[0].get('resource')
+        if isinstance(resource, str) and urlsplit(resource).scheme in {'http', 'https'}:
+            return resource
+        if rel in index_paths:
+            return relative_target(source_rel,rel,parsed.fragment,parsed.query)
+        if target.is_file() and target.name=='index.md': return None
+        if target.is_file() and rel not in records:
+            # Never turn the source repository into an unfiltered website directory.
+            if rel.split('/')[0] in {'docs','internal','competitors','governance','evaluations','scripts','tests'}:
+                if metadata: raise ValueError(f'{source_rel}: private/non-public source dependency {value}')
+                return None
+            assets.add(rel)
+            return relative_target(source_rel, rel, parsed.fragment, parsed.query)
+        if metadata: raise ValueError(f'{source_rel}: unresolved or excluded metadata dependency {value}')
+        return None
+
+    # Assemble atomically; failed dependency validation leaves no partial output.
+    with tempfile.TemporaryDirectory() as temp:
+        stage = Path(temp) / 'pack'; stage.mkdir()
+        for rel, (meta, body) in selected.items():
+            # Copy metadata, including arbitrary unknown nested extensions.
+            import copy
+            meta = copy.deepcopy(meta)
+            for field, value in list(path_fields(meta)):
+                if field == 'resource' and urlsplit(value).scheme: continue
+                if field.startswith('sources[') and ' ' in value and not urlsplit(value).scheme: continue
+                changed = dependency(rel, value, metadata=True)
+                if field.startswith('sources['):
+                    index = int(field.split('[')[1].split(']')[0])
+                    sources = items(meta['sources']); sources[index]['resource'] = changed
+                elif '.' in field:
+                    parent, key = field.split('.', 1); meta[parent][key] = changed
+                else: meta[field] = changed
+            body = rewrite(body, lambda value: dependency(rel, value))
+            target = stage / rel; target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text('---\n' + yaml.safe_dump(meta, sort_keys=False, allow_unicode=True).strip() + '\n---\n' + body.strip() + '\n', encoding='utf-8')
+        for index_rel in sorted(index_paths-{'index.md'}):
+            directory=Path(index_rel).parent
+            entries=[(rel,m) for rel,(m,_) in selected.items() if Path(rel).parent==directory]
+            children=sorted({str(Path(rel).relative_to(directory).parts[0]) for rel in selected if Path(rel).is_relative_to(directory) and len(Path(rel).relative_to(directory).parts)>1})
+            text='# '+str(directory)+'\n\n'
+            text+='\n'.join(f'- [{m["title"]}]({Path(rel).name}): {m["description"]}' for rel,m in sorted(entries))+'\n'
+            text+='\n'.join(f'- [{child}]({child}/index.md)' for child in children)+'\n'
+            target=stage/index_rel;target.parent.mkdir(parents=True,exist_ok=True);target.write_text(text,encoding='utf-8')
+        for rel in assets:
+            target = stage / rel; target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(root / rel, target)
+        primary = 'markets/en.md' if 'markets/en.md' in selected else None
+        index_meta = dict(root_meta or {})  # MUST preserve root metadata, including unknown extensions/license.
+        index_meta['okf_version'] = '0.3'
+        if primary:
+            index_meta.update(primary_language='en', primary_reference=primary)
+        label = 'PREVIEW — NOT FOR PUBLICATION' if preview else 'Yesim verified public consumer pack'
+        index = '---\n' + yaml.safe_dump(index_meta, sort_keys=False, allow_unicode=True).strip() + '\n---\n\n# ' + label + '\n\n'
+        index += ('Stale records are shown for inspection. This is not a current release.\n\n' if preview else 'Current official product terms control. Draft, internal, unverified and stale records are excluded.\n\n')
+        if primary: index += '[Primary English reference](markets/en.md)\n\n'
+        index += '\n'.join(f'- [{m["title"]}]({rel}): {m["description"]}' for rel, (m, _) in sorted(selected.items())) + '\n'
+        (stage / 'index.md').write_text(index, encoding='utf-8')
+        manifest = {'okf_version':'0.3','generated_at':now.isoformat(),'publication_status':'preview-not-for-publication' if preview else 'built-not-deployed','included':sorted(selected),'assets':sorted(assets),'excluded':{rel:exclusion_reasons(m,now,preview) for rel,(m,_) in records.items() if rel not in selected},'records':[{'path':rel,'concept_id':str(Path(rel).with_suffix('')),'record_id':m.get('id'),'trust_tier':trust_tier(m),'freshness':freshness(m,now)} for rel,(m,_) in selected.items()]}
+        if primary: manifest.update(primary_language='en', primary_reference=primary)
+        (stage / 'manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        # Structural/profile correctness is separate from preview's deliberate freshness override.
+        errors, _, _ = inspect(stage, now)
+        if errors: raise ValueError('export validation failed: ' + '; '.join(errors))
+        out.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(stage, out, dirs_exist_ok=True)
     return len(selected)
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1])
     parser.add_argument('--out',required=True,type=Path)
     parser.add_argument('--now')
+    parser.add_argument('--preview',action='store_true',help='Include stale stable records for inspection, never a release')
     args = parser.parse_args()
-    try: count = export(args.root,args.out,timestamp(args.now) if args.now else None)
-    except ValueError as exc: print(str(exc),file=sys.stderr); return 1
-    print(f'Exported {count} verified public concepts to {args.out}')
+    try: count = export(args.root,args.out,timestamp(args.now) if args.now else None,args.preview)
+    except (ValueError,OSError) as exc: print(str(exc),file=sys.stderr); return 1
+    print(f'Exported {count} concepts; '+('PREVIEW, NOT FOR PUBLICATION' if args.preview else 'fresh public pack, not deployed'))
     return 0
 
 if __name__ == '__main__': sys.exit(main())

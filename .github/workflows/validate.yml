@@ -1,5 +1,13 @@
 name: Validate knowledge bundle
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      release_check:
+        description: Require fresh product sources and build a publication candidate (no deployment)
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -11,12 +19,31 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
-      - run: python scripts/validate.py
+      - run: python scripts/validate.py --profile okf --report dist/checks/okf.json
+      - run: python scripts/validate.py --profile yesim --report dist/checks/yesim.json
       - run: python -m unittest discover -s tests -v
-      - run: python scripts/export_public.py --out dist/public
-      - run: python scripts/export_site.py --out dist/site --base-url https://yesim.app/knowledge/
-      - run: python scripts/check_site.py dist/site --report dist/site/local-check.json
+      - run: python scripts/report_readiness.py --report dist/checks/readiness.json
+      - run: python scripts/export_public.py --preview --out dist/preview-pack
+      - run: python scripts/export_site.py --preview --out dist/preview-site --base-url https://yesim.app/knowledge/
+      - run: python scripts/check_site.py dist/preview-site --allow-preview --report dist/checks/preview-site.json
       - uses: actions/upload-artifact@v4
         with:
-          name: yesim-reviewed-knowledge
-          path: dist/
+          name: yesim-knowledge-preview-NOT-FOR-PUBLICATION
+          path: |
+            dist/preview-pack/
+            dist/preview-site/
+            dist/checks/
+      - if: ${{ github.event_name == 'workflow_dispatch' && inputs.release_check }}
+        run: python scripts/report_readiness.py --require-ready --report dist/release-readiness.json
+      - if: ${{ github.event_name == 'workflow_dispatch' && inputs.release_check }}
+        run: python scripts/export_site.py --out dist/site-release --base-url https://yesim.app/knowledge/
+      - if: ${{ github.event_name == 'workflow_dispatch' && inputs.release_check }}
+        run: python scripts/check_site.py dist/site-release --report dist/release-site-check.json
+      - if: ${{ github.event_name == 'workflow_dispatch' && inputs.release_check }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: yesim-knowledge-publication-candidate-NOT-DEPLOYED
+          path: |
+            dist/site-release/
+            dist/release-readiness.json
+            dist/release-site-check.json

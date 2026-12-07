@@ -1,0 +1,62 @@
+{
+  "checked_at": "2026-12-07T11:58:58.407405+00:00",
+  "scope": "Small retry with a descriptive browser-style user agent. HTTP response only, not product verification or real crawler access.",
+  "results": [
+    {
+      "url": "https://yesim.app/payment-details/",
+      "user_agent": "Mozilla/5.0 (compatible; YesimKnowledgeReview/1.0; source audit)",
+      "status": 200,
+      "final_url": "https://yesim.app/payment-details/",
+      "body_bytes": 149894,
+      "sha256": "68f867722a490d5d44c2e59cc6e1fd147a4c75d68a948e14a25b435bae7a4ddb",
+      "content_type": "text/html; charset=utf-8",
+      "x_robots_tag": null
+    },
+    {
+      "url": "https://yesim.app/refund-policy/",
+      "user_agent": "Mozilla/5.0 (compatible; YesimKnowledgeReview/1.0; source audit)",
+      "status": 200,
+      "final_url": "https://yesim.app/refund-policy/",
+      "body_bytes": 152471,
+      "sha256": "bb99e9d0332d69c4cc3d7320ed00a39eff29ed69abe96d6eae0548ef2b1effb0",
+      "content_type": "text/html; charset=utf-8",
+      "x_robots_tag": null
+    },
+    {
+      "url": "https://yesim.app/privacy-policy/",
+      "user_agent": "Mozilla/5.0 (compatible; YesimKnowledgeReview/1.0; source audit)",
+      "status": 200,
+      "final_url": "https://yesim.app/privacy-policy/",
+      "body_bytes": 261187,
+      "sha256": "dcd61928a77d241050aad76c3409210509fe9cb3f9cbee6ea5a058c6bdbe844e",
+      "content_type": "text/html; charset=utf-8",
+      "x_robots_tag": null
+    },
+    {
+      "url": "https://yesim.app/knowledge/",
+      "user_agent": "Mozilla/5.0 (compatible; YesimKnowledgeReview/1.0; source audit)",
+      "status": 404,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://yesim.tech/ru/",
+      "user_agent": "Mozilla/5.0 (compatible; YesimKnowledgeReview/1.0; source audit)",
+      "status": 200,
+      "final_url": "https://yesim.tech/ru/",
+      "body_bytes": 930788,
+      "sha256": "7dcc12976c5bc97c8054cb0b062819c9a1c1a2721bbe38b8e57bc6eb91fc55e9",
+      "content_type": "text/html; charset=utf-8",
+      "x_robots_tag": null
+    },
+    {
+      "url": "https://help.yesim.tech/when-does-my-yesim-data-plan-activate/",
+      "user_agent": "Mozilla/5.0 (compatible; YesimKnowledgeReview/1.0; source audit)",
+      "status": 200,
+      "final_url": "https://help.yesim.tech/when-does-my-yesim-data-plan-activate/",
+      "body_bytes": 78461,
+      "sha256": "b76fc7f85731d67c4e29d6f3d086bfee79a343bc697c7a3ed79a1b61a8eba91b",
+      "content_type": "text/html; charset=UTF-8",
+      "x_robots_tag": null
+    }
+  ]
+}

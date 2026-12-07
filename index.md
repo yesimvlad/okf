@@ -1,5 +1,8 @@
 ---
-okf_version: '0.2'
+okf_version: "0.3"
+title: Yesim product knowledge
+description: Source-backed Yesim products, usage guidance, limitations and locale references.
+x-yesim-publishing-profile: "1"
 primary_language: en
 primary_reference: markets/en.md
 ---

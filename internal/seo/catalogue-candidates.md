@@ -3,7 +3,7 @@ type: EditorialReference
 title: Legacy destination URL candidates
 description: Preserved destination URL candidates for endpoint review; not verified
   plan coverage or popularity.
-resource: https://yesim.app/country/
+resource: https://yesim.app/
 tags:
 - destinations
 - countries
@@ -11,14 +11,14 @@ tags:
 - coverage
 legacy_timestamp: '2026-06-24 00:00:00+00:00'
 generated:
-  by: codex/repository-revision
-  at: '2026-10-08T16:55:46Z'
+  by: codex/source-link-repair
+  at: '2026-12-07T12:10:25.594168+00:00'
 status: draft
 review_required: true
 audience: internal-editorial
 sources:
 - id: source-1
-  resource: https://yesim.app/country/
+  resource: https://yesim.app/
 - id: source-2
   resource: https://yesim.app/country/albania/
 - id: source-3
@@ -611,7 +611,7 @@ The original draft selected these examples. No underlying link-count or traffic 
 
 # Source directory
 
-- [Source 1](https://yesim.app/country/)
+- [Source 1](https://yesim.app/)
 - [Source 2](https://yesim.app/country/albania/)
 - [Source 3](https://yesim.app/country/andorra/)
 - [Source 4](https://yesim.app/country/armenia/)
@@ -788,3 +788,7 @@ The original draft selected these examples. No underlying link-count or traffic 
 - [Source 175](https://yesim.app/country/zambia/)
 - [Source 176](https://yesim.app/country/zimbabwe/)
 - [Source 177](https://yesim.app/country/turkey/)
+
+## Endpoint correction — 2026-12-07
+
+The former generic `/country/` endpoint returned HTTP 404. The source now points to the verified homepage (HTTP 200, self-canonical), where destination navigation is available. Individual destination candidates are preserved; their presence does not establish package coverage. This is a link correction, not a new product or coverage review.
