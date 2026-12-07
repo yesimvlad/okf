@@ -11,8 +11,8 @@ tags:
 - anchors
 legacy_timestamp: '2026-06-24 00:00:00+00:00'
 generated:
-  by: codex/okf-repair
-  at: '2026-10-08T15:12:31Z'
+  by: codex/source-link-repair
+  at: '2026-12-07T12:10:25.594168+00:00'
 status: draft
 review_required: true
 audience: internal-editorial
@@ -46,7 +46,8 @@ sources:
 - id: source-14
   resource: https://yesim.app/virtual-number/instagram/
 - id: source-15
-  resource: https://yesim.app/virtual-number/tinder/
+  resource: https://yesim.app/virtual-number/
+  title: General number catalogue; former Tinder landing page returned HTTP 404
 - id: source-16
   resource: https://yesim.app/virtual-numbers-for-business/
 - id: source-17
@@ -136,7 +137,7 @@ Rule: one anchor per unique destination URL per article. Do not link to the same
 | Virtual Number — Amazon | https://yesim.app/virtual-number/amazon/ | Amazon verification | virtual number for Amazon |
 | Virtual Number — TikTok | https://yesim.app/virtual-number/tiktok/ | TikTok verification | virtual number for TikTok |
 | Virtual Number — Instagram | https://yesim.app/virtual-number/instagram/ | Instagram verification | virtual number for Instagram |
-| Virtual Number — Tinder | https://yesim.app/virtual-number/tinder/ | Tinder verification | virtual number for Tinder |
+| Virtual Number — Tinder (unconfirmed legacy candidate) | https://yesim.app/virtual-number/ | Service availability is not confirmed; inspect the selected service | Avoid Tinder-specific promises until verified |
 | Virtual Numbers for Business | https://yesim.app/virtual-numbers-for-business/ | Business virtual numbers | virtual numbers for business |
 
 # Regional Pages
@@ -211,3 +212,7 @@ Rule: one anchor per unique destination URL per article. Do not link to the same
 - [Official Sources](../../citations/official-sources.md)
 - [Countries](../../destinations/countries.md)
 - [Regions](../../destinations/regions.md)
+
+## Endpoint correction — 2026-12-07
+
+The former Tinder-specific landing page returned HTTP 404. Source-15 now links to the verified general number catalogue (HTTP 200, self-canonical); the row remains an unconfirmed editorial candidate, not evidence that the service is sold or accepted by Tinder. No substitute service-specific URL or availability claim has been invented.

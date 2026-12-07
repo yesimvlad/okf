@@ -1,0 +1,1104 @@
+{
+  "checked_at": "2026-12-07T12:02:18.115034+00:00",
+  "all_expected_results": true,
+  "production_destination_absent": true,
+  "results": [
+    {
+      "command": [
+        "python",
+        "scripts/validate.py",
+        "--profile",
+        "okf",
+        "--report",
+        "dist/checks/okf.json"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "stdout": "Validated 113 concepts; 0 errors; 10 advisory notices.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "scripts/validate.py",
+        "--profile",
+        "yesim",
+        "--report",
+        "dist/checks/yesim.json"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "stdout": "Validated 113 concepts; 0 errors; 150 advisory notices.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "stdout": "",
+      "stderr": "test_active_svg_and_encoded_javascript_are_rejected (test_okf03.OKF03Tests.test_active_svg_and_encoded_javascript_are_rejected) ... ok\ntest_bad_family_shapes_report_errors_instead_of_crashing (test_okf03.OKF03Tests.test_bad_family_shapes_report_errors_instead_of_crashing) ... ok\ntest_checks_detect_checksum_tampering_and_expired_published_release (test_okf03.OKF03Tests.test_checks_detect_checksum_tampering_and_expired_published_release) ... ok\ntest_dates_offsets_native_values_and_invalid_dates (test_okf03.OKF03Tests.test_dates_offsets_native_values_and_invalid_dates) ... ok\ntest_export_copies_referenced_assets_for_html_and_machine_bundle (test_okf03.OKF03Tests.test_export_copies_referenced_assets_for_html_and_machine_bundle) ... ok\ntest_filtered_directory_indexes_do_not_leak_drafts_or_evaluations (test_okf03.OKF03Tests.test_filtered_directory_indexes_do_not_leak_drafts_or_evaluations) ... ok\ntest_frontmatter_boundaries_and_mapping_shape (test_okf03.OKF03Tests.test_frontmatter_boundaries_and_mapping_shape) ... ok\ntest_hidden_paths_are_not_part_of_the_bundle (test_okf03.OKF03Tests.test_hidden_paths_are_not_part_of_the_bundle) ... ok\ntest_leap_second_cannot_elevate_an_older_human_review (test_okf03.OKF03Tests.test_leap_second_cannot_elevate_an_older_human_review) ... ok\ntest_malformed_freshness_is_never_fresh_and_status_is_not_guessed (test_okf03.OKF03Tests.test_malformed_freshness_is_never_fresh_and_status_is_not_guessed) ... ok\ntest_metadata_and_nested_unknown_extensions_survive_export (test_okf03.OKF03Tests.test_metadata_and_nested_unknown_extensions_survive_export) ... ok\ntest_minimal_unknown_type_optional_families_and_nonconcept_docs (test_okf03.OKF03Tests.test_minimal_unknown_type_optional_families_and_nonconcept_docs) ... ok\ntest_old_human_review_cannot_promote_rewritten_content (test_okf03.OKF03Tests.test_old_human_review_cannot_promote_rewritten_content) ... ok\ntest_optional_computation_contract_is_advisory_not_fabricated_attestation (test_okf03.OKF03Tests.test_optional_computation_contract_is_advisory_not_fabricated_attestation) ... ok\ntest_paths_are_relative_encoded_case_sensitive_and_confined (test_okf03.OKF03Tests.test_paths_are_relative_encoded_case_sensitive_and_confined) ... ok\ntest_precise_submicrosecond_ordering_and_nonhuman_actor_schemes (test_okf03.OKF03Tests.test_precise_submicrosecond_ordering_and_nonhuman_actor_schemes) ... ok\ntest_preview_is_noindex_has_no_sitemap_entries_and_is_not_a_release (test_okf03.OKF03Tests.test_preview_is_noindex_has_no_sitemap_entries_and_is_not_a_release) ... ok\ntest_readiness_uses_yesim_validation_not_only_core_syntax (test_okf03.OKF03Tests.test_readiness_uses_yesim_validation_not_only_core_syntax) ... ok\ntest_reference_links_parentheses_and_code_examples_are_handled (test_okf03.OKF03Tests.test_reference_links_parentheses_and_code_examples_are_handled) ... ok\ntest_reserved_files_are_never_concepts_and_log_dates_are_exact (test_okf03.OKF03Tests.test_reserved_files_are_never_concepts_and_log_dates_are_exact) ... ok\ntest_root_relative_license_asset_is_preserved (test_okf03.OKF03Tests.test_root_relative_license_asset_is_preserved) ... ok\ntest_runtime_tier_labels_ignore_historical_human_checks (test_okf03.OKF03Tests.test_runtime_tier_labels_ignore_historical_human_checks) ... ok\ntest_stale_only_export_is_atomic_and_does_not_change_freshness (test_okf03.OKF03Tests.test_stale_only_export_is_atomic_and_does_not_change_freshness) ... ok\ntest_superseded_concept_links_follow_replacement_without_publishing_old (test_okf03.OKF03Tests.test_superseded_concept_links_follow_replacement_without_publishing_old) ... ok\ntest_yaml12_core_scalar_semantics_and_nested_duplicate_rejection (test_okf03.OKF03Tests.test_yaml12_core_scalar_semantics_and_nested_duplicate_rejection) ... ok\ntest_active_content_is_rejected_before_release (test_publication.PublicationTests.test_active_content_is_rejected_before_release) ... ok\ntest_clean_site_keeps_sources_tables_and_valid_links_without_frontmatter (test_publication.PublicationTests.test_clean_site_keeps_sources_tables_and_valid_links_without_frontmatter) ... ok\ntest_duplicate_yaml_and_case_ids_are_rejected (test_publication.PublicationTests.test_duplicate_yaml_and_case_ids_are_rejected) ... ok\ntest_existing_output_is_preserved_and_base_url_is_validated (test_publication.PublicationTests.test_existing_output_is_preserved_and_base_url_is_validated) ... ok\ntest_localized_view_preserves_full_okf_and_has_reciprocal_alternates (test_publication.PublicationTests.test_localized_view_preserves_full_okf_and_has_reciprocal_alternates) ... ok\ntest_stale_primary_stops_site_without_leaving_a_partial_release (test_publication.PublicationTests.test_stale_primary_stops_site_without_leaving_a_partial_release) ... ok\ntest_broken_link_is_rejected_but_code_example_is_ignored (test_quality.KnowledgeQualityTests.test_broken_link_is_rejected_but_code_example_is_ignored) ... ok\ntest_export_does_not_overwrite_existing_output (test_quality.KnowledgeQualityTests.test_export_does_not_overwrite_existing_output) ... ok\ntest_export_excludes_draft_internal_and_stale_and_repairs_links (test_quality.KnowledgeQualityTests.test_export_excludes_draft_internal_and_stale_and_repairs_links) ... ok\ntest_stable_without_verification_is_rejected (test_quality.KnowledgeQualityTests.test_stable_without_verification_is_rejected) ... ok\ntest_timezone_and_unmapped_footnote_are_rejected (test_quality.KnowledgeQualityTests.test_timezone_and_unmapped_footnote_are_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 36 tests in 0.492s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/export_public.py",
+        "--preview",
+        "--out",
+        "dist/preview-pack-okf03-final"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "stdout": "Exported 58 concepts; PREVIEW, NOT FOR PUBLICATION\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "scripts/validate.py",
+        "--root",
+        "dist/preview-pack-okf03-final",
+        "--profile",
+        "okf",
+        "--report",
+        "dist/checks/pack.json"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "stdout": "Validated 58 concepts; 0 errors; 0 advisory notices.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "scripts/check_site.py",
+        "dist/preview-okf03-release-check",
+        "--allow-preview",
+        "--report",
+        "dist/checks/site.json"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "stdout": "{\"html_pages\": 69, \"errors\": [], \"remote_requested\": false}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "scripts/validate.py",
+        "--root",
+        "dist/preview-okf03-release-check/okf",
+        "--profile",
+        "okf",
+        "--report",
+        "dist/checks/site-pack.json"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "stdout": "Validated 58 concepts; 0 errors; 0 advisory notices.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "scripts/report_readiness.py",
+        "--require-ready",
+        "--report",
+        "dist/checks/readiness.json"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "passed": true,
+      "stdout": "{\"ready\": false, \"eligible\": 0, \"source_recheck_required\": 58}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "scripts/export_site.py",
+        "--out",
+        "dist/production-must-stay-blocked"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "passed": true,
+      "stdout": "",
+      "stderr": "no fresh verified public concepts to export; recheck sources or use --preview for non-publishable inspection\n"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/check_site.py",
+        "dist/preview-okf03-release-check"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "passed": true,
+      "stdout": "{\"html_pages\": 69, \"errors\": [\"preview is not a publishable release; use --allow-preview only for local inspection\"], \"remote_requested\": false}\n",
+      "stderr": ""
+    }
+  ],
+  "reports": {
+    "site": {
+      "html_pages": 69,
+      "local_checks": "passed",
+      "remote_requested": false,
+      "errors": [],
+      "remote": []
+    },
+    "pack": {
+      "profile": "okf",
+      "concepts": 58,
+      "errors": [],
+      "warnings": []
+    },
+    "site-pack": {
+      "profile": "okf",
+      "concepts": 58,
+      "errors": [],
+      "warnings": []
+    },
+    "readiness": {
+      "checked_at": "2026-12-07T12:02:14.010133+00:00",
+      "okf_version": "0.3",
+      "ready": false,
+      "eligible": [],
+      "stable_public_needing_source_recheck": [
+        "brand/company.md",
+        "brand/positioning.md",
+        "brand/trust.md",
+        "citations/official-sources.md",
+        "concepts/esim.md",
+        "concepts/fair-usage-policy.md",
+        "concepts/hotspot.md",
+        "concepts/mobile-data-abroad.md",
+        "concepts/roaming.md",
+        "concepts/unlimited-data.md",
+        "concepts/virtual-phone-number.md",
+        "destinations/countries.md",
+        "destinations/global.md",
+        "destinations/regions.md",
+        "faq/activation.md",
+        "faq/calls-sms.md",
+        "faq/compatibility.md",
+        "faq/coverage.md",
+        "faq/pricing.md",
+        "faq/refund.md",
+        "faq/security.md",
+        "faq/support.md",
+        "faq/unlimited-data.md",
+        "guides/installation.md",
+        "guides/profile-lifecycle.md",
+        "internal-links/entity-map.md",
+        "markets/ar.md",
+        "markets/cs.md",
+        "markets/de.md",
+        "markets/en.md",
+        "markets/es.md",
+        "markets/fr.md",
+        "markets/id.md",
+        "markets/it.md",
+        "markets/ja.md",
+        "markets/pl.md",
+        "markets/pt-br.md",
+        "markets/pt.md",
+        "markets/ro.md",
+        "markets/ru.md",
+        "markets/vi.md",
+        "markets/zh-cn.md",
+        "markets.md",
+        "policies/limitations.md",
+        "policies/payment-details.md",
+        "policies/privacy-policy.md",
+        "policies/refund-policy.md",
+        "policies/terms-of-service.md",
+        "products/business-esim.md",
+        "products/cruise-esim.md",
+        "products/esim.md",
+        "products/onebalance.md",
+        "products/partner-api.md",
+        "products/pay-and-fly-esim.md",
+        "products/pricing.md",
+        "products/unlim-day-pass.md",
+        "products/virtual-number.md",
+        "products/virtual-numbers-for-business.md"
+      ],
+      "excluded": {
+        "brand/company.md": [
+          "stale"
+        ],
+        "brand/positioning.md": [
+          "stale"
+        ],
+        "brand/trust.md": [
+          "stale"
+        ],
+        "citations/official-sources.md": [
+          "stale"
+        ],
+        "competitors/airalo.md": [
+          "audience",
+          "status",
+          "no-current-verification",
+          "review-required",
+          "unknown"
+        ],
+        "competitors/holafly.md": [
+          "audience",
+          "status",
+          "no-current-verification",
+          "review-required",
+          "unknown"
+        ],
+        "competitors/nomad.md": [
+          "audience",
+          "status",
+          "no-current-verification",
+          "review-required",
+          "unknown"
+        ],
+        "competitors/saily.md": [
+          "audience",
+          "status",
+          "no-current-verification",
+          "review-required",
+          "unknown"
+        ],
+        "concepts/esim.md": [
+          "stale"
+        ],
+        "concepts/fair-usage-policy.md": [
+          "stale"
+        ],
+        "concepts/hotspot.md": [
+          "stale"
+        ],
+        "concepts/mobile-data-abroad.md": [
+          "stale"
+        ],
+        "concepts/roaming.md": [
+          "stale"
+        ],
+        "concepts/unlimited-data.md": [
+          "stale"
+        ],
+        "concepts/virtual-phone-number.md": [
+          "stale"
+        ],
+        "destinations/countries.md": [
+          "stale"
+        ],
+        "destinations/global.md": [
+          "stale"
+        ],
+        "destinations/regions.md": [
+          "stale"
+        ],
+        "faq/activation.md": [
+          "stale"
+        ],
+        "faq/calls-sms.md": [
+          "stale"
+        ],
+        "faq/compatibility.md": [
+          "stale"
+        ],
+        "faq/coverage.md": [
+          "stale"
+        ],
+        "faq/pricing.md": [
+          "stale"
+        ],
+        "faq/refund.md": [
+          "stale"
+        ],
+        "faq/security.md": [
+          "stale"
+        ],
+        "faq/support.md": [
+          "stale"
+        ],
+        "faq/unlimited-data.md": [
+          "stale"
+        ],
+        "governance/data-model.md": [
+          "audience",
+          "status",
+          "no-current-verification",
+          "unknown"
+        ],
+        "governance/evaluation.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "unknown"
+        ],
+        "governance/maintenance.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "unknown"
+        ],
+        "governance/open-questions.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "unknown"
+        ],
+        "guides/installation.md": [
+          "stale"
+        ],
+        "guides/profile-lifecycle.md": [
+          "stale"
+        ],
+        "internal/seo/catalogue-candidates.md": [
+          "audience",
+          "status",
+          "no-current-verification",
+          "review-required",
+          "unknown"
+        ],
+        "internal/seo/entity-map.md": [
+          "audience",
+          "status",
+          "no-current-verification",
+          "review-required",
+          "unknown"
+        ],
+        "internal/seo/markets/ar.md": [
+          "audience",
+          "status",
+          "no-current-verification",
+          "review-required",
+          "unknown"
+        ],
+        "internal/seo/markets/cs.md": [
+          "audience",
+          "status",
+          "no-current-verification",
+          "review-required",
+          "unknown"
+        ],
+        "internal/seo/markets/de.md": [
+          "audience",
+          "status",
+          "no-current-verification",
+          "review-required",
+          "unknown"
+        ],
+        "internal/seo/markets/en.md": [
+          "audience",
+          "status",
+          "no-current-verification",
+          "review-required",
+          "unknown"
+        ],
+        "internal/seo/markets/es.md": [
+          "audience",
+          "status",
+          "no-current-verification",
+          "review-required",
+          "unknown"
+        ],
+        "internal/seo/markets/fr.md": [
+          "audience",
+          "status",
+          "no-current-verification",
+          "review-required",
+          "unknown"
+        ],
+        "internal/seo/markets/id.md": [
+          "audience",
+          "status",
+          "no-current-verification",
+          "review-required",
+          "unknown"
+        ],
+        "internal/seo/markets/it.md": [
+          "audience",
+          "status",
+          "no-current-verification",
+          "review-required",
+          "unknown"
+        ],
+        "internal/seo/markets/ja.md": [
+          "audience",
+          "status",
+          "no-current-verification",
+          "review-required",
+          "unknown"
+        ],
+        "internal/seo/markets/pl.md": [
+          "audience",
+          "status",
+          "no-current-verification",
+          "review-required",
+          "unknown"
+        ],
+        "internal/seo/markets/pt-br.md": [
+          "audience",
+          "status",
+          "no-current-verification",
+          "review-required",
+          "unknown"
+        ],
+        "internal/seo/markets/pt.md": [
+          "audience",
+          "status",
+          "no-current-verification",
+          "review-required",
+          "unknown"
+        ],
+        "internal/seo/markets/ro.md": [
+          "audience",
+          "status",
+          "no-current-verification",
+          "review-required",
+          "unknown"
+        ],
+        "internal/seo/markets/ru.md": [
+          "audience",
+          "status",
+          "no-current-verification",
+          "review-required",
+          "unknown"
+        ],
+        "internal/seo/markets/vi.md": [
+          "audience",
+          "status",
+          "no-current-verification",
+          "review-required",
+          "unknown"
+        ],
+        "internal/seo/markets/zh-cn.md": [
+          "audience",
+          "status",
+          "no-current-verification",
+          "review-required",
+          "unknown"
+        ],
+        "internal-links/entity-map.md": [
+          "stale"
+        ],
+        "markets/ar.md": [
+          "stale"
+        ],
+        "markets/az.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "stale"
+        ],
+        "markets/bg.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "stale"
+        ],
+        "markets/bs.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "stale"
+        ],
+        "markets/cs.md": [
+          "stale"
+        ],
+        "markets/da.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "stale"
+        ],
+        "markets/de.md": [
+          "stale"
+        ],
+        "markets/el.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "stale"
+        ],
+        "markets/en.md": [
+          "stale"
+        ],
+        "markets/es.md": [
+          "stale"
+        ],
+        "markets/et.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "stale"
+        ],
+        "markets/fa.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "stale"
+        ],
+        "markets/fi.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "stale"
+        ],
+        "markets/fr.md": [
+          "stale"
+        ],
+        "markets/he.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "stale"
+        ],
+        "markets/hi.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "stale"
+        ],
+        "markets/hr.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "stale"
+        ],
+        "markets/hu.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "stale"
+        ],
+        "markets/hy.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "stale"
+        ],
+        "markets/id.md": [
+          "stale"
+        ],
+        "markets/it.md": [
+          "stale"
+        ],
+        "markets/ja.md": [
+          "stale"
+        ],
+        "markets/ka-ge.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "stale"
+        ],
+        "markets/ko.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "stale"
+        ],
+        "markets/lt.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "stale"
+        ],
+        "markets/lv.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "stale"
+        ],
+        "markets/ms.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "stale"
+        ],
+        "markets/nb.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "stale"
+        ],
+        "markets/nl.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "stale"
+        ],
+        "markets/pl.md": [
+          "stale"
+        ],
+        "markets/pt-br.md": [
+          "stale"
+        ],
+        "markets/pt.md": [
+          "stale"
+        ],
+        "markets/ro.md": [
+          "stale"
+        ],
+        "markets/ru.md": [
+          "stale"
+        ],
+        "markets/sk.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "stale"
+        ],
+        "markets/sl.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "stale"
+        ],
+        "markets/sr.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "stale"
+        ],
+        "markets/sv.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "stale"
+        ],
+        "markets/th.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "stale"
+        ],
+        "markets/tr.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "stale"
+        ],
+        "markets/uk.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "stale"
+        ],
+        "markets/uz.md": [
+          "status",
+          "no-current-verification",
+          "review-required",
+          "stale"
+        ],
+        "markets/vi.md": [
+          "stale"
+        ],
+        "markets/zh-cn.md": [
+          "stale"
+        ],
+        "markets.md": [
+          "stale"
+        ],
+        "policies/limitations.md": [
+          "stale"
+        ],
+        "policies/payment-details.md": [
+          "stale"
+        ],
+        "policies/privacy-policy.md": [
+          "stale"
+        ],
+        "policies/refund-policy.md": [
+          "stale"
+        ],
+        "policies/terms-of-service.md": [
+          "stale"
+        ],
+        "products/business-esim.md": [
+          "stale"
+        ],
+        "products/cruise-esim.md": [
+          "stale"
+        ],
+        "products/esim.md": [
+          "stale"
+        ],
+        "products/onebalance.md": [
+          "stale"
+        ],
+        "products/partner-api.md": [
+          "stale"
+        ],
+        "products/pay-and-fly-esim.md": [
+          "stale"
+        ],
+        "products/pricing.md": [
+          "stale"
+        ],
+        "products/unlim-day-pass.md": [
+          "stale"
+        ],
+        "products/virtual-number.md": [
+          "stale"
+        ],
+        "products/virtual-numbers-for-business.md": [
+          "stale"
+        ],
+        "spec.md": [
+          "audience"
+        ]
+      },
+      "trust_tiers": {
+        "machine-confirmed": 59,
+        "unverified": 54
+      },
+      "freshness": {
+        "stale": 86,
+        "unknown": 26,
+        "fresh": 1
+      },
+      "errors": [],
+      "warnings": [
+        "README.md: non-concept Markdown; skipped",
+        "docs/en-source-review.md: non-concept Markdown; skipped",
+        "docs/final-source-and-publication-review.md: non-concept Markdown; skipped",
+        "docs/localized-source-links-review.md: non-concept Markdown; skipped",
+        "docs/market-expansion-review.md: non-concept Markdown; skipped",
+        "docs/market-revision-2026-10-13.md: non-concept Markdown; skipped",
+        "docs/okf-0.3-upgrade.md: non-concept Markdown; skipped",
+        "docs/publication.md: non-concept Markdown; skipped",
+        "docs/revision-audit.md: non-concept Markdown; skipped",
+        "docs/site-follow-up.md: non-concept Markdown; skipped",
+        "brand/company.md: stale; excluded from consumer export",
+        "brand/positioning.md: stale; excluded from consumer export",
+        "brand/trust.md: stale; excluded from consumer export",
+        "citations/official-sources.md: stale; excluded from consumer export",
+        "competitors/airalo.md: draft; excluded from consumer export",
+        "competitors/holafly.md: draft; excluded from consumer export",
+        "competitors/nomad.md: draft; excluded from consumer export",
+        "competitors/saily.md: draft; excluded from consumer export",
+        "concepts/esim.md: stale; excluded from consumer export",
+        "concepts/fair-usage-policy.md: stale; excluded from consumer export",
+        "concepts/hotspot.md: stale; excluded from consumer export",
+        "concepts/mobile-data-abroad.md: stale; excluded from consumer export",
+        "concepts/roaming.md: stale; excluded from consumer export",
+        "concepts/unlimited-data.md: stale; excluded from consumer export",
+        "concepts/virtual-phone-number.md: stale; excluded from consumer export",
+        "destinations/countries.md: stale; excluded from consumer export",
+        "destinations/global.md: stale; excluded from consumer export",
+        "destinations/regions.md: stale; excluded from consumer export",
+        "faq/activation.md: stale; excluded from consumer export",
+        "faq/calls-sms.md: stale; excluded from consumer export",
+        "faq/compatibility.md: stale; excluded from consumer export",
+        "faq/coverage.md: stale; excluded from consumer export",
+        "faq/pricing.md: stale; excluded from consumer export",
+        "faq/refund.md: stale; excluded from consumer export",
+        "faq/security.md: stale; excluded from consumer export",
+        "faq/support.md: stale; excluded from consumer export",
+        "faq/unlimited-data.md: stale; excluded from consumer export",
+        "governance/data-model.md: draft; excluded from consumer export",
+        "governance/evaluation.md: draft; excluded from consumer export",
+        "governance/maintenance.md: draft; excluded from consumer export",
+        "governance/open-questions.md: draft; excluded from consumer export",
+        "guides/installation.md: stale; excluded from consumer export",
+        "guides/profile-lifecycle.md: stale; excluded from consumer export",
+        "internal/seo/catalogue-candidates.md: draft; excluded from consumer export",
+        "internal/seo/entity-map.md: draft; excluded from consumer export",
+        "internal/seo/markets/ar.md: draft; excluded from consumer export",
+        "internal/seo/markets/cs.md: draft; excluded from consumer export",
+        "internal/seo/markets/de.md: draft; excluded from consumer export",
+        "internal/seo/markets/en.md: draft; excluded from consumer export",
+        "internal/seo/markets/es.md: draft; excluded from consumer export",
+        "internal/seo/markets/fr.md: draft; excluded from consumer export",
+        "internal/seo/markets/id.md: draft; excluded from consumer export",
+        "internal/seo/markets/it.md: draft; excluded from consumer export",
+        "internal/seo/markets/ja.md: draft; excluded from consumer export",
+        "internal/seo/markets/pl.md: draft; excluded from consumer export",
+        "internal/seo/markets/pt-br.md: draft; excluded from consumer export",
+        "internal/seo/markets/pt.md: draft; excluded from consumer export",
+        "internal/seo/markets/ro.md: draft; excluded from consumer export",
+        "internal/seo/markets/ru.md: draft; excluded from consumer export",
+        "internal/seo/markets/vi.md: draft; excluded from consumer export",
+        "internal/seo/markets/zh-cn.md: draft; excluded from consumer export",
+        "internal-links/entity-map.md: stale; excluded from consumer export",
+        "markets/ar.md: stale; excluded from consumer export",
+        "markets/az.md: stale; excluded from consumer export",
+        "markets/az.md: draft; excluded from consumer export",
+        "markets/bg.md: stale; excluded from consumer export",
+        "markets/bg.md: draft; excluded from consumer export",
+        "markets/bs.md: stale; excluded from consumer export",
+        "markets/bs.md: draft; excluded from consumer export",
+        "markets/cs.md: stale; excluded from consumer export",
+        "markets/da.md: stale; excluded from consumer export",
+        "markets/da.md: draft; excluded from consumer export",
+        "markets/de.md: stale; excluded from consumer export",
+        "markets/el.md: stale; excluded from consumer export",
+        "markets/el.md: draft; excluded from consumer export",
+        "markets/en.md: stale; excluded from consumer export",
+        "markets/es.md: stale; excluded from consumer export",
+        "markets/et.md: stale; excluded from consumer export",
+        "markets/et.md: draft; excluded from consumer export",
+        "markets/fa.md: stale; excluded from consumer export",
+        "markets/fa.md: draft; excluded from consumer export",
+        "markets/fi.md: stale; excluded from consumer export",
+        "markets/fi.md: draft; excluded from consumer export",
+        "markets/fr.md: stale; excluded from consumer export",
+        "markets/he.md: stale; excluded from consumer export",
+        "markets/he.md: draft; excluded from consumer export",
+        "markets/hi.md: stale; excluded from consumer export",
+        "markets/hi.md: draft; excluded from consumer export",
+        "markets/hr.md: stale; excluded from consumer export",
+        "markets/hr.md: draft; excluded from consumer export",
+        "markets/hu.md: stale; excluded from consumer export",
+        "markets/hu.md: draft; excluded from consumer export",
+        "markets/hy.md: stale; excluded from consumer export",
+        "markets/hy.md: draft; excluded from consumer export",
+        "markets/id.md: stale; excluded from consumer export",
+        "markets/it.md: stale; excluded from consumer export",
+        "markets/ja.md: stale; excluded from consumer export",
+        "markets/ka-ge.md: stale; excluded from consumer export",
+        "markets/ka-ge.md: draft; excluded from consumer export",
+        "markets/ko.md: stale; excluded from consumer export",
+        "markets/ko.md: draft; excluded from consumer export",
+        "markets/lt.md: stale; excluded from consumer export",
+        "markets/lt.md: draft; excluded from consumer export",
+        "markets/lv.md: stale; excluded from consumer export",
+        "markets/lv.md: draft; excluded from consumer export",
+        "markets/ms.md: stale; excluded from consumer export",
+        "markets/ms.md: draft; excluded from consumer export",
+        "markets/nb.md: stale; excluded from consumer export",
+        "markets/nb.md: draft; excluded from consumer export",
+        "markets/nl.md: stale; excluded from consumer export",
+        "markets/nl.md: draft; excluded from consumer export",
+        "markets/pl.md: stale; excluded from consumer export",
+        "markets/pt-br.md: stale; excluded from consumer export",
+        "markets/pt.md: stale; excluded from consumer export",
+        "markets/ro.md: stale; excluded from consumer export",
+        "markets/ru.md: stale; excluded from consumer export",
+        "markets/sk.md: stale; excluded from consumer export",
+        "markets/sk.md: draft; excluded from consumer export",
+        "markets/sl.md: stale; excluded from consumer export",
+        "markets/sl.md: draft; excluded from consumer export",
+        "markets/sr.md: stale; excluded from consumer export",
+        "markets/sr.md: draft; excluded from consumer export",
+        "markets/sv.md: stale; excluded from consumer export",
+        "markets/sv.md: draft; excluded from consumer export",
+        "markets/th.md: stale; excluded from consumer export",
+        "markets/th.md: draft; excluded from consumer export",
+        "markets/tr.md: stale; excluded from consumer export",
+        "markets/tr.md: draft; excluded from consumer export",
+        "markets/uk.md: stale; excluded from consumer export",
+        "markets/uk.md: draft; excluded from consumer export",
+        "markets/uz.md: stale; excluded from consumer export",
+        "markets/uz.md: draft; excluded from consumer export",
+        "markets/vi.md: stale; excluded from consumer export",
+        "markets/zh-cn.md: stale; excluded from consumer export",
+        "markets.md: stale; excluded from consumer export",
+        "policies/limitations.md: stale; excluded from consumer export",
+        "policies/payment-details.md: stale; excluded from consumer export",
+        "policies/privacy-policy.md: stale; excluded from consumer export",
+        "policies/refund-policy.md: stale; excluded from consumer export",
+        "policies/terms-of-service.md: stale; excluded from consumer export",
+        "products/business-esim.md: stale; excluded from consumer export",
+        "products/cruise-esim.md: stale; excluded from consumer export",
+        "products/esim.md: stale; excluded from consumer export",
+        "products/onebalance.md: stale; excluded from consumer export",
+        "products/partner-api.md: stale; excluded from consumer export",
+        "products/pay-and-fly-esim.md: stale; excluded from consumer export",
+        "products/pricing.md: stale; excluded from consumer export",
+        "products/unlim-day-pass.md: stale; excluded from consumer export",
+        "products/virtual-number.md: stale; excluded from consumer export",
+        "products/virtual-numbers-for-business.md: stale; excluded from consumer export"
+      ],
+      "scope": "Technical eligibility report; not a new factual verification or an attestation receipt."
+    },
+    "yesim": {
+      "profile": "yesim",
+      "concepts": 113,
+      "errors": [],
+      "warnings": [
+        "README.md: non-concept Markdown; skipped",
+        "docs/en-source-review.md: non-concept Markdown; skipped",
+        "docs/final-source-and-publication-review.md: non-concept Markdown; skipped",
+        "docs/localized-source-links-review.md: non-concept Markdown; skipped",
+        "docs/market-expansion-review.md: non-concept Markdown; skipped",
+        "docs/market-revision-2026-10-13.md: non-concept Markdown; skipped",
+        "docs/okf-0.3-upgrade.md: non-concept Markdown; skipped",
+        "docs/publication.md: non-concept Markdown; skipped",
+        "docs/revision-audit.md: non-concept Markdown; skipped",
+        "docs/site-follow-up.md: non-concept Markdown; skipped",
+        "brand/company.md: stale; excluded from consumer export",
+        "brand/positioning.md: stale; excluded from consumer export",
+        "brand/trust.md: stale; excluded from consumer export",
+        "citations/official-sources.md: stale; excluded from consumer export",
+        "competitors/airalo.md: draft; excluded from consumer export",
+        "competitors/holafly.md: draft; excluded from consumer export",
+        "competitors/nomad.md: draft; excluded from consumer export",
+        "competitors/saily.md: draft; excluded from consumer export",
+        "concepts/esim.md: stale; excluded from consumer export",
+        "concepts/fair-usage-policy.md: stale; excluded from consumer export",
+        "concepts/hotspot.md: stale; excluded from consumer export",
+        "concepts/mobile-data-abroad.md: stale; excluded from consumer export",
+        "concepts/roaming.md: stale; excluded from consumer export",
+        "concepts/unlimited-data.md: stale; excluded from consumer export",
+        "concepts/virtual-phone-number.md: stale; excluded from consumer export",
+        "destinations/countries.md: stale; excluded from consumer export",
+        "destinations/global.md: stale; excluded from consumer export",
+        "destinations/regions.md: stale; excluded from consumer export",
+        "faq/activation.md: stale; excluded from consumer export",
+        "faq/calls-sms.md: stale; excluded from consumer export",
+        "faq/compatibility.md: stale; excluded from consumer export",
+        "faq/coverage.md: stale; excluded from consumer export",
+        "faq/pricing.md: stale; excluded from consumer export",
+        "faq/refund.md: stale; excluded from consumer export",
+        "faq/security.md: stale; excluded from consumer export",
+        "faq/support.md: stale; excluded from consumer export",
+        "faq/unlimited-data.md: stale; excluded from consumer export",
+        "governance/data-model.md: draft; excluded from consumer export",
+        "governance/evaluation.md: draft; excluded from consumer export",
+        "governance/maintenance.md: draft; excluded from consumer export",
+        "governance/open-questions.md: draft; excluded from consumer export",
+        "guides/installation.md: stale; excluded from consumer export",
+        "guides/profile-lifecycle.md: stale; excluded from consumer export",
+        "internal/seo/catalogue-candidates.md: draft; excluded from consumer export",
+        "internal/seo/entity-map.md: draft; excluded from consumer export",
+        "internal/seo/markets/ar.md: draft; excluded from consumer export",
+        "internal/seo/markets/cs.md: draft; excluded from consumer export",
+        "internal/seo/markets/de.md: draft; excluded from consumer export",
+        "internal/seo/markets/en.md: draft; excluded from consumer export",
+        "internal/seo/markets/es.md: draft; excluded from consumer export",
+        "internal/seo/markets/fr.md: draft; excluded from consumer export",
+        "internal/seo/markets/id.md: draft; excluded from consumer export",
+        "internal/seo/markets/it.md: draft; excluded from consumer export",
+        "internal/seo/markets/ja.md: draft; excluded from consumer export",
+        "internal/seo/markets/pl.md: draft; excluded from consumer export",
+        "internal/seo/markets/pt-br.md: draft; excluded from consumer export",
+        "internal/seo/markets/pt.md: draft; excluded from consumer export",
+        "internal/seo/markets/ro.md: draft; excluded from consumer export",
+        "internal/seo/markets/ru.md: draft; excluded from consumer export",
+        "internal/seo/markets/vi.md: draft; excluded from consumer export",
+        "internal/seo/markets/zh-cn.md: draft; excluded from consumer export",
+        "internal-links/entity-map.md: stale; excluded from consumer export",
+        "markets/ar.md: stale; excluded from consumer export",
+        "markets/az.md: stale; excluded from consumer export",
+        "markets/az.md: draft; excluded from consumer export",
+        "markets/bg.md: stale; excluded from consumer export",
+        "markets/bg.md: draft; excluded from consumer export",
+        "markets/bs.md: stale; excluded from consumer export",
+        "markets/bs.md: draft; excluded from consumer export",
+        "markets/cs.md: stale; excluded from consumer export",
+        "markets/da.md: stale; excluded from consumer export",
+        "markets/da.md: draft; excluded from consumer export",
+        "markets/de.md: stale; excluded from consumer export",
+        "markets/el.md: stale; excluded from consumer export",
+        "markets/el.md: draft; excluded from consumer export",
+        "markets/en.md: stale; excluded from consumer export",
+        "markets/es.md: stale; excluded from consumer export",
+        "markets/et.md: stale; excluded from consumer export",
+        "markets/et.md: draft; excluded from consumer export",
+        "markets/fa.md: stale; excluded from consumer export",
+        "markets/fa.md: draft; excluded from consumer export",
+        "markets/fi.md: stale; excluded from consumer export",
+        "markets/fi.md: draft; excluded from consumer export",
+        "markets/fr.md: stale; excluded from consumer export",
+        "markets/he.md: stale; excluded from consumer export",
+        "markets/he.md: draft; excluded from consumer export",
+        "markets/hi.md: stale; excluded from consumer export",
+        "markets/hi.md: draft; excluded from consumer export",
+        "markets/hr.md: stale; excluded from consumer export",
+        "markets/hr.md: draft; excluded from consumer export",
+        "markets/hu.md: stale; excluded from consumer export",
+        "markets/hu.md: draft; excluded from consumer export",
+        "markets/hy.md: stale; excluded from consumer export",
+        "markets/hy.md: draft; excluded from consumer export",
+        "markets/id.md: stale; excluded from consumer export",
+        "markets/it.md: stale; excluded from consumer export",
+        "markets/ja.md: stale; excluded from consumer export",
+        "markets/ka-ge.md: stale; excluded from consumer export",
+        "markets/ka-ge.md: draft; excluded from consumer export",
+        "markets/ko.md: stale; excluded from consumer export",
+        "markets/ko.md: draft; excluded from consumer export",
+        "markets/lt.md: stale; excluded from consumer export",
+        "markets/lt.md: draft; excluded from consumer export",
+        "markets/lv.md: stale; excluded from consumer export",
+        "markets/lv.md: draft; excluded from consumer export",
+        "markets/ms.md: stale; excluded from consumer export",
+        "markets/ms.md: draft; excluded from consumer export",
+        "markets/nb.md: stale; excluded from consumer export",
+        "markets/nb.md: draft; excluded from consumer export",
+        "markets/nl.md: stale; excluded from consumer export",
+        "markets/nl.md: draft; excluded from consumer export",
+        "markets/pl.md: stale; excluded from consumer export",
+        "markets/pt-br.md: stale; excluded from consumer export",
+        "markets/pt.md: stale; excluded from consumer export",
+        "markets/ro.md: stale; excluded from consumer export",
+        "markets/ru.md: stale; excluded from consumer export",
+        "markets/sk.md: stale; excluded from consumer export",
+        "markets/sk.md: draft; excluded from consumer export",
+        "markets/sl.md: stale; excluded from consumer export",
+        "markets/sl.md: draft; excluded from consumer export",
+        "markets/sr.md: stale; excluded from consumer export",
+        "markets/sr.md: draft; excluded from consumer export",
+        "markets/sv.md: stale; excluded from consumer export",
+        "markets/sv.md: draft; excluded from consumer export",
+        "markets/th.md: stale; excluded from consumer export",
+        "markets/th.md: draft; excluded from consumer export",
+        "markets/tr.md: stale; excluded from consumer export",
+        "markets/tr.md: draft; excluded from consumer export",
+        "markets/uk.md: stale; excluded from consumer export",
+        "markets/uk.md: draft; excluded from consumer export",
+        "markets/uz.md: stale; excluded from consumer export",
+        "markets/uz.md: draft; excluded from consumer export",
+        "markets/vi.md: stale; excluded from consumer export",
+        "markets/zh-cn.md: stale; excluded from consumer export",
+        "markets.md: stale; excluded from consumer export",
+        "policies/limitations.md: stale; excluded from consumer export",
+        "policies/payment-details.md: stale; excluded from consumer export",
+        "policies/privacy-policy.md: stale; excluded from consumer export",
+        "policies/refund-policy.md: stale; excluded from consumer export",
+        "policies/terms-of-service.md: stale; excluded from consumer export",
+        "products/business-esim.md: stale; excluded from consumer export",
+        "products/cruise-esim.md: stale; excluded from consumer export",
+        "products/esim.md: stale; excluded from consumer export",
+        "products/onebalance.md: stale; excluded from consumer export",
+        "products/partner-api.md: stale; excluded from consumer export",
+        "products/pay-and-fly-esim.md: stale; excluded from consumer export",
+        "products/pricing.md: stale; excluded from consumer export",
+        "products/unlim-day-pass.md: stale; excluded from consumer export",
+        "products/virtual-number.md: stale; excluded from consumer export",
+        "products/virtual-numbers-for-business.md: stale; excluded from consumer export"
+      ]
+    },
+    "okf": {
+      "profile": "okf",
+      "concepts": 113,
+      "errors": [],
+      "warnings": [
+        "README.md: non-concept Markdown; skipped",
+        "docs/en-source-review.md: non-concept Markdown; skipped",
+        "docs/final-source-and-publication-review.md: non-concept Markdown; skipped",
+        "docs/localized-source-links-review.md: non-concept Markdown; skipped",
+        "docs/market-expansion-review.md: non-concept Markdown; skipped",
+        "docs/market-revision-2026-10-13.md: non-concept Markdown; skipped",
+        "docs/okf-0.3-upgrade.md: non-concept Markdown; skipped",
+        "docs/publication.md: non-concept Markdown; skipped",
+        "docs/revision-audit.md: non-concept Markdown; skipped",
+        "docs/site-follow-up.md: non-concept Markdown; skipped"
+      ]
+    }
+  }
+}

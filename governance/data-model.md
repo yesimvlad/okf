@@ -5,8 +5,8 @@ description: Entity relationships, required authoring fields and source ownershi
 audience: reference
 status: draft
 generated:
-  by: codex/repository-revision
-  at: '2026-10-08T16:55:46Z'
+  by: codex/okf-0.3-migration
+  at: '2026-12-07T11:58:42.118186+00:00'
 sources:
   - id: source-1
     resource: ../spec.md
@@ -16,7 +16,7 @@ sources:
 
 # Yesim knowledge data model and ownership
 
-This is a Yesim authoring profile extending OKF, not a separate industry standard. Public concept IDs use `yesim:<repository path without .md>`. These knowledge-record IDs are not commercial tariff IDs or Schema.org types. Links identify record relationships; sources identify evidence.
+This is a Yesim authoring profile extending OKF, not a separate industry standard. Public concept IDs use `yesim:<repository path without .md>`. These legacy Yesim IDs are not commercial tariff IDs or Schema.org types. In OKF 0.3 the concept identifier is its bundle-relative path without `.md` (for example `products/esim`); the export manifest exposes this as `concept_id` and retains the Yesim ID as `record_id`. Preserve existing IDs and links. New Yesim-specific extension keys use `x-yesim-`; unknown existing extensions are retained at every level. Links identify record relationships; sources identify evidence.
 
 | Entity | Required business fields | Authoritative source | Relationships | Publication / owner / refresh |
 |---|---|---|---|---|
