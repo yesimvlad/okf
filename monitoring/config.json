@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "interval_days": 14,
+  "timezone": "Europe/Paris",
+  "reminder_days": 7,
+  "site_base": "https://yesim.app/knowledge/",
+  "allowed_hosts": ["yesim.app", "yesim.tech", "help.yesim.tech", "raw.githubusercontent.com"],
+  "upstream_spec": "https://raw.githubusercontent.com/open-knowledge-format/open-knowledge-format/main/SPEC.md",
+  "workers": 6,
+  "timeout_seconds": 20,
+  "max_response_bytes": 4000000
+}

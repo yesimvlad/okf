@@ -1,5 +1,13 @@
 # Change log
 
+## 2026-12-09
+
+### Scheduled knowledge monitoring
+
+- Added daily deadline/deployment checks, 14-day public-source observations and Slack notification setup.
+- Source changes remain pending until acknowledged; product verification dates and all market content are preserved.
+- Site manifests expose a deterministic public-input version and source commit. See [monitoring instructions](docs/knowledge-monitoring.md).
+
 ## 2026-12-07
 
 ### OKF 0.3 consumer and build upgrade
