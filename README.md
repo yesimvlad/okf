@@ -51,6 +51,12 @@ Actions can run the optional `release_check` workflow input after source review.
 
 Repository changes do not modify yesim.app, the Help Center, robots/CDN, canonical/hreflang, internal links or the root llms.txt. Those require a separate website release and live checks. Search discovery, indexing, LLM training, citations and brand recommendations are not guaranteed. Explicit file/retrieval consumption is separately testable. Historical market findings are in the [2026-10-13 report](docs/market-revision-2026-10-13.md); they are not current source approval.
 
+## Scheduled monitoring and Slack
+
+[Monitoring setup](docs/knowledge-monitoring.md): daily deadline/deployment checks, public-source observations every 14 calendar days, persistent pending changes, and deduplicated Slack alerts. `.github/workflows/knowledge-monitor.yml` runs only on the default branch and requires the repository Actions secret `SLACK_WEBHOOK_URL`. Without it the report is saved but delivery fails explicitly. Nothing deploys automatically or renews product verification dates. Keep workflows in GitHub; do not copy them onto the website.
+
+The site manifest now includes `source_commit` and a deterministic `public_content_sha256`. This lets monitoring distinguish outdated public builds from commits that only change internal drafts or README. Old deployed manifests without this field need a version check, not an assumed match.
+
 ## Licensing
 
 The bundled specification is attributed to [open-knowledge-format/open-knowledge-format](https://github.com/open-knowledge-format/open-knowledge-format) at the pinned commit in `spec.md`, under [Apache-2.0](docs/OKF-LICENSE.txt). This license does not license Yesim product content. No blanket redistribution license has been inferred for those materials.

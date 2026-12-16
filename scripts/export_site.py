@@ -115,6 +115,8 @@ def shell(title, description, canonical, md_url, llms_url, content, review='', l
 </main></body></html>
 '''
 
+from public_version import public_content_version, source_commit
+
 def build(root, out, site_base, now=None, preview=False):
     root,out=root.resolve(),out.resolve()
     now=now or datetime.now(timezone.utc)
@@ -128,7 +130,7 @@ def build(root, out, site_base, now=None, preview=False):
         manifest=json.loads((pack/'manifest.json').read_text())
         if manifest.get('primary_reference')!='markets/en.md':
             raise ValueError('fresh primary English reference required; recheck sources before publication')
-        manifest.update(base_url=site_base,publication_status='preview-not-for-publication' if preview else 'built-not-deployed',records=[])
+        manifest.update(public_content_sha256=public_content_version(root),source_commit=source_commit(root),base_url=site_base,publication_status='preview-not-for-publication' if preview else 'built-not-deployed',records=[])
         sections={}; clean_records={}; translation_groups={}
         for rel in manifest['included']:
             meta,_=split_document((pack/rel).read_text())
