@@ -24,7 +24,7 @@ def inspect(root, now=None):
         errors.append('index.md: missing bundle index')
     else:
         try:
-            meta, _ = split_document(root_index.read_text())
+            meta, _ = split_document(root_index.read_text(encoding='utf-8'))
             if not meta or str(meta.get('okf_version')) not in {'0.2', '0.3'}:
                 errors.append('index.md: expected okf_version 0.2 or 0.3')
         except (ValueError, yaml.YAMLError) as exc:
@@ -181,7 +181,7 @@ def main():
     if args.report:
         import json
         args.report.parent.mkdir(parents=True,exist_ok=True)
-        args.report.write_text(json.dumps({'profile':args.profile,'concepts':len(records),'errors':errors,'warnings':warnings},ensure_ascii=False,indent=2)+'\n')
+        args.report.write_text(json.dumps({'profile':args.profile,'concepts':len(records),'errors':errors,'warnings':warnings},ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
     for item in errors: print('ERROR:',item)
     print(f'Validated {len(records)} concepts; {len(errors)} errors; {len(warnings)} advisory notices.')
     return 1 if errors else 0

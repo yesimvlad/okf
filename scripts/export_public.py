@@ -3,8 +3,8 @@
 import argparse
 from datetime import datetime, timezone
 import json
-import os
-from pathlib import Path
+import posixpath
+from pathlib import Path, PurePosixPath
 import shutil
 import sys
 import tempfile
@@ -32,7 +32,7 @@ def eligible(meta, now, preview=False):
 
 
 def relative_target(source_rel, target_rel, fragment='', query=''):
-    value = quote(os.path.relpath(target_rel, Path(source_rel).parent).replace(os.sep, '/'), safe='/')
+    value = quote(posixpath.relpath(target_rel, PurePosixPath(source_rel).parent.as_posix()), safe='/')
     if query: value += '?' + query
     if fragment: value += '#' + fragment
     return value
@@ -58,10 +58,10 @@ def export(root, out, now=None, preview=False):
         license_path = link_target(root, root / 'index.md', license_value)
         if license_path is not None and license_path.is_file():
             assets.add(license_path.relative_to(root).as_posix())
-    directories = {str(Path(rel).parent) for rel in selected}
+    directories = {PurePosixPath(rel).parent.as_posix() for rel in selected}
     for directory in list(directories):
-        directories.update(str(p) for p in Path(directory).parents)
-    index_paths = {str(Path(d)/'index.md') for d in directories}
+        directories.update(p.as_posix() for p in PurePosixPath(directory).parents)
+    index_paths = {(PurePosixPath(d)/'index.md').as_posix() for d in directories}
 
     def replacement(rel):
         seen = set()
@@ -120,15 +120,15 @@ def export(root, out, now=None, preview=False):
                 else: meta[field] = changed
             body = rewrite(body, lambda value: dependency(rel, value))
             target = stage / rel; target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text('---\n' + yaml.safe_dump(meta, sort_keys=False, allow_unicode=True).strip() + '\n---\n' + body.strip() + '\n', encoding='utf-8')
+            target.write_text('---\n' + yaml.safe_dump(meta, sort_keys=False, allow_unicode=True).strip() + '\n---\n' + body.strip() + '\n', encoding='utf-8',newline='\n')
         for index_rel in sorted(index_paths-{'index.md'}):
-            directory=Path(index_rel).parent
-            entries=[(rel,m) for rel,(m,_) in selected.items() if Path(rel).parent==directory]
-            children=sorted({str(Path(rel).relative_to(directory).parts[0]) for rel in selected if Path(rel).is_relative_to(directory) and len(Path(rel).relative_to(directory).parts)>1})
-            text='# '+str(directory)+'\n\n'
-            text+='\n'.join(f'- [{m["title"]}]({Path(rel).name}): {m["description"]}' for rel,m in sorted(entries))+'\n'
+            directory=PurePosixPath(index_rel).parent
+            entries=[(rel,m) for rel,(m,_) in selected.items() if PurePosixPath(rel).parent==directory]
+            children=sorted({PurePosixPath(rel).relative_to(directory).parts[0] for rel in selected if PurePosixPath(rel).is_relative_to(directory) and len(PurePosixPath(rel).relative_to(directory).parts)>1})
+            text='# '+directory.as_posix()+'\n\n'
+            text+='\n'.join(f'- [{m["title"]}]({PurePosixPath(rel).name}): {m["description"]}' for rel,m in sorted(entries))+'\n'
             text+='\n'.join(f'- [{child}]({child}/index.md)' for child in children)+'\n'
-            target=stage/index_rel;target.parent.mkdir(parents=True,exist_ok=True);target.write_text(text,encoding='utf-8')
+            target=stage/index_rel;target.parent.mkdir(parents=True,exist_ok=True);target.write_text(text,encoding='utf-8',newline='\n')
         for rel in assets:
             target = stage / rel; target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(root / rel, target)
@@ -142,10 +142,10 @@ def export(root, out, now=None, preview=False):
         index += ('Stale records are shown for inspection. This is not a current release.\n\n' if preview else 'Current official product terms control. Draft, internal, unverified and stale records are excluded.\n\n')
         if primary: index += '[Primary English reference](markets/en.md)\n\n'
         index += '\n'.join(f'- [{m["title"]}]({rel}): {m["description"]}' for rel, (m, _) in sorted(selected.items())) + '\n'
-        (stage / 'index.md').write_text(index, encoding='utf-8')
-        manifest = {'okf_version':'0.3','generated_at':now.isoformat(),'publication_status':'preview-not-for-publication' if preview else 'built-not-deployed','included':sorted(selected),'assets':sorted(assets),'excluded':{rel:exclusion_reasons(m,now,preview) for rel,(m,_) in records.items() if rel not in selected},'records':[{'path':rel,'concept_id':str(Path(rel).with_suffix('')),'record_id':m.get('id'),'trust_tier':trust_tier(m),'freshness':freshness(m,now)} for rel,(m,_) in selected.items()]}
+        (stage / 'index.md').write_text(index, encoding='utf-8',newline='\n')
+        manifest = {'okf_version':'0.3','generated_at':now.isoformat(),'publication_status':'preview-not-for-publication' if preview else 'built-not-deployed','included':sorted(selected),'assets':sorted(assets),'excluded':{rel:exclusion_reasons(m,now,preview) for rel,(m,_) in records.items() if rel not in selected},'records':[{'path':rel,'concept_id':PurePosixPath(rel).with_suffix('').as_posix(),'record_id':m.get('id'),'trust_tier':trust_tier(m),'freshness':freshness(m,now)} for rel,(m,_) in selected.items()]}
         if primary: manifest.update(primary_language='en', primary_reference=primary)
-        (stage / 'manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        (stage / 'manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n', encoding='utf-8',newline='\n')
         # Structural/profile correctness is separate from preview's deliberate freshness override.
         errors, _, _ = inspect(stage, now)
         if errors: raise ValueError('export validation failed: ' + '; '.join(errors))

@@ -6,7 +6,7 @@ import hashlib
 from html import escape
 from html.parser import HTMLParser
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import sys
 import tempfile
@@ -16,7 +16,7 @@ from xml.etree.ElementTree import Element, SubElement, tostring
 import markdown
 
 from export_public import export, relative_target
-from markdown_links import rewrite
+from markdown_links import has_backslash_path, rewrite
 from okf import current_verifications, freshness, items, trust_tier
 from validate import split_document, timestamp
 
@@ -35,11 +35,11 @@ nav,.review{font-size:.88rem;color:#526773}.review{padding:12px 16px;background:
 def base_url(value):
     parsed=urlsplit(value)
     if (parsed.scheme!='https' or not parsed.netloc or parsed.username or parsed.password
-        or parsed.query or parsed.fragment or not parsed.path.endswith('/')):
+        or parsed.query or parsed.fragment or not parsed.path.endswith('/') or has_backslash_path(value)):
         raise ValueError('base URL must be an HTTPS directory URL without credentials, query or fragment')
     return value
 
-def page_name(rel): return str(Path(rel).with_suffix('.html'))
+def page_name(rel): return PurePosixPath(rel).with_suffix('.html').as_posix()
 
 def markdown_content(meta, body):
     """Keep facts and sources; leave authoring metadata in the separate OKF copy."""
@@ -68,6 +68,8 @@ class RenderSafety(HTMLParser):
             if key.lower().startswith('on') or key.lower()=='style' or ':' in key:
                 raise ValueError('active HTML attributes are not allowed')
             if key.lower() in {'href','src'} and value:
+                if has_backslash_path(value):
+                    raise ValueError('backslash in knowledge URL path')
                 scheme=urlsplit(value.strip()).scheme.lower()
                 if scheme and scheme not in {'http','https','mailto'}:
                     raise ValueError('unsafe link scheme in knowledge content')
@@ -127,13 +129,13 @@ def build(root, out, site_base, now=None, preview=False):
     with tempfile.TemporaryDirectory() as temp:
         staging=Path(temp)/'site'; staging.mkdir()
         pack=staging/'okf'; export(root,pack,now,preview=preview)
-        manifest=json.loads((pack/'manifest.json').read_text())
+        manifest=json.loads((pack/'manifest.json').read_text(encoding='utf-8'))
         if manifest.get('primary_reference')!='markets/en.md':
             raise ValueError('fresh primary English reference required; recheck sources before publication')
         manifest.update(public_content_sha256=public_content_version(root),source_commit=source_commit(root),base_url=site_base,publication_status='preview-not-for-publication' if preview else 'built-not-deployed',records=[])
         sections={}; clean_records={}; translation_groups={}
         for rel in manifest['included']:
-            meta,_=split_document((pack/rel).read_text())
+            meta,_=split_document((pack/rel).read_text(encoding='utf-8'))
             if meta.get('translation_group'):
                 group=translation_groups.setdefault(meta['translation_group'],{})
                 if meta['language'] in group:raise ValueError('duplicate language in translation group')
@@ -141,11 +143,11 @@ def build(root, out, site_base, now=None, preview=False):
         for group in translation_groups.values():
             if 'en' in group:group['x-default']=group['en']
         for rel in manifest['included']:
-            meta,body=split_document((pack/rel).read_text())
+            meta,body=split_document((pack/rel).read_text(encoding='utf-8'))
             body=markdown_content(meta,body)
             if preview: body='> PREVIEW — NOT FOR PUBLICATION. Source freshness requires review.\n\n'+body
             clean_records[rel]=(meta,body)
-            md=staging/rel; md.parent.mkdir(parents=True,exist_ok=True); md.write_text(body,encoding='utf-8')
+            md=staging/rel; md.parent.mkdir(parents=True,exist_ok=True); md.write_text(body,encoding='utf-8',newline='\n')
             checked=current_verifications(meta)
             latest=max(timestamp(x['at']) for x in checked)
             trust=trust_tier(meta)
@@ -157,25 +159,25 @@ def build(root, out, site_base, now=None, preview=False):
             html=shell(meta['title'],meta['description'],canonical,site_base+rel,site_base+'llms.txt',
                 render(rewrite_html_links(body,rel)),review,meta.get('language','en'),
                 alternates=translation_groups.get(meta.get('translation_group')),preview=preview)
-            (staging/page_name(rel)).write_text(html,encoding='utf-8')
+            (staging/page_name(rel)).write_text(html,encoding='utf-8',newline='\n')
             sections.setdefault(rel.split('/')[0],[]).append((rel,meta))
             manifest['records'].append({'id':meta.get('id',rel),'path':rel,'html_url':canonical,
                 'markdown_url':site_base+rel,'official_resource':meta.get('resource'),
                 'source_checked_at':latest.isoformat(),'recheck_by':str(meta['stale_after']),
                 'trust_scope':trust,'trust_tier':trust,'freshness':freshness(meta,now),
-                'concept_id':str(Path(rel).with_suffix('')),'sources':items(meta['sources']),
+                'concept_id':PurePosixPath(rel).with_suffix('').as_posix(),'sources':items(meta['sources']),
                 'sha256':hashlib.sha256(body.encode('utf-8')).hexdigest()})
         manifest['index_pages']=[]
         for source_index in sorted(pack.rglob('index.md')):
             index_rel=source_index.relative_to(pack).as_posix()
             if index_rel=='index.md': continue
-            _,index_body=split_document(source_index.read_text())
-            md=staging/index_rel;md.parent.mkdir(parents=True,exist_ok=True);md.write_text(index_body,encoding='utf-8')
-            title='Yesim '+str(Path(index_rel).parent).replace('-',' ')
+            _,index_body=split_document(source_index.read_text(encoding='utf-8'))
+            md=staging/index_rel;md.parent.mkdir(parents=True,exist_ok=True);md.write_text(index_body,encoding='utf-8',newline='\n')
+            title='Yesim '+PurePosixPath(index_rel).parent.as_posix().replace('-',' ')
             canonical=site_base+page_name(index_rel)
             warning='<p class="review"><strong>PREVIEW — NOT FOR PUBLICATION</strong></p>' if preview else ''
             html=shell(title,'Directory of public Yesim knowledge references.',canonical,site_base+index_rel,site_base+'llms.txt',render(rewrite_html_links(index_body,index_rel)),warning,collection=True,preview=preview)
-            (staging/page_name(index_rel)).write_text(html,encoding='utf-8')
+            (staging/page_name(index_rel)).write_text(html,encoding='utf-8',newline='\n')
             manifest['index_pages'].append({'path':index_rel,'html_url':canonical,'markdown_url':site_base+index_rel})
         for asset in manifest.get('assets',[]):
             target=staging/asset; target.parent.mkdir(parents=True,exist_ok=True)
@@ -191,9 +193,9 @@ Start with the [primary English product reference](markets/en.md). It explains p
         for section,section_items in sorted(sections.items()):
             index+='## '+section.replace('-',' ').title()+'\n\n'
             index+='\n'.join(f'- [{m["title"]}]({rel}): {m["description"]}' for rel,m in section_items)+'\n\n'
-        (staging/'index.md').write_text(index,encoding='utf-8')
+        (staging/'index.md').write_text(index,encoding='utf-8',newline='\n')
         (staging/'index.html').write_text(shell('Yesim product knowledge','Reviewed Yesim product, installation and policy references.',
-            site_base,site_base+'index.md',site_base+'llms.txt',render(rewrite_html_links(index)),collection=True,preview=preview),encoding='utf-8')
+            site_base,site_base+'index.md',site_base+'llms.txt',render(rewrite_html_links(index)),collection=True,preview=preview),encoding='utf-8',newline='\n')
         llms='''# Yesim product knowledge
 
 > Reviewed Yesim eSIM data, separate number services, business products, installation and policy references.
@@ -208,14 +210,14 @@ Current official policies and purchased Product Descriptions control. Prices and
         for section,section_items in sorted(sections.items()):
             llms+='## '+section.replace('-',' ').title()+'\n\n'
             llms+='\n'.join(f'- [{m["title"]}]({site_base+rel}): {m["description"]}' for rel,m in section_items)+'\n\n'
-        (staging/'llms.txt').write_text(llms,encoding='utf-8')
+        (staging/'llms.txt').write_text(llms,encoding='utf-8',newline='\n')
         sitemap=Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
         if not preview: SubElement(SubElement(sitemap,'url'),'loc').text=site_base
         for item in ([] if preview else manifest['records']+manifest['index_pages']):
             entry=SubElement(sitemap,'url');SubElement(entry,'loc').text=item['html_url']
             SubElement(entry,'lastmod').text=item.get('source_checked_at',now.isoformat())
         (staging/'sitemap.xml').write_bytes(tostring(sitemap,encoding='utf-8',xml_declaration=True))
-        (staging/'manifest.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+        (staging/'manifest.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+'\n',encoding='utf-8',newline='\n')
         # Copy only after every rendered page passes the content checks.
         out.mkdir(parents=True,exist_ok=True)
         for p in staging.rglob('*'):

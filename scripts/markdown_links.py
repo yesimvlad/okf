@@ -1,6 +1,13 @@
 """Locate Markdown link destinations without rewriting examples or inline code."""
 from dataclasses import dataclass
 import re
+from urllib.parse import unquote, urlsplit
+
+
+def has_backslash_path(value):
+    """Web paths use / on every OS; backslashes in query values are unrelated."""
+    parsed = urlsplit(value)
+    return '\\' in unquote(parsed.path) or '\\' in parsed.netloc
 
 @dataclass
 class Link:
