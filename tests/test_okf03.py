@@ -99,7 +99,7 @@ class OKF03Tests(unittest.TestCase):
 
     def test_paths_are_relative_encoded_case_sensitive_and_confined(self):
         with tempfile.TemporaryDirectory() as t:
-            r=Path(t)/'bundle';r.mkdir();(r/'a').mkdir();p=r/'a/concept.md'
+            r=(Path(t)/'bundle').resolve();r.mkdir();(r/'a').mkdir();p=r/'a/concept.md'
             self.assertEqual(link_target(r,p,'../asset%20name.json#x'),r/'asset name.json')
             self.assertEqual(link_target(r,p,'/asset.json'),r/'asset.json')
             self.assertEqual(link_target(r,p,'target.md'),r/'a/target.md')

@@ -12,7 +12,13 @@ permissions:
   contents: read
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,7 +34,7 @@ jobs:
       - run: python scripts/check_site.py dist/preview-site --allow-preview --report dist/checks/preview-site.json
       - uses: actions/upload-artifact@v4
         with:
-          name: yesim-knowledge-preview-NOT-FOR-PUBLICATION
+          name: yesim-knowledge-preview-NOT-FOR-PUBLICATION-${{ runner.os }}
           path: |
             dist/preview-pack/
             dist/preview-site/
@@ -42,7 +48,7 @@ jobs:
       - if: ${{ github.event_name == 'workflow_dispatch' && inputs.release_check }}
         uses: actions/upload-artifact@v4
         with:
-          name: yesim-knowledge-publication-candidate-NOT-DEPLOYED
+          name: yesim-knowledge-publication-candidate-NOT-DEPLOYED-${{ runner.os }}
           path: |
             dist/site-release/
             dist/release-readiness.json

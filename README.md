@@ -32,7 +32,7 @@ python scripts/export_site.py --preview --out dist/preview-site --base-url https
 python scripts/check_site.py dist/preview-site --allow-preview --report dist/checks/preview-site.json
 ```
 
-Preview includes stale stable records for inspection, keeps their original dates, excludes drafts and marks the result **NOT FOR PUBLICATION**. Every preview HTML page has `noindex, nofollow`; the sitemap is empty. Keep preview on a private/restricted review environment. The Actions artifact is named **yesim-knowledge-preview-NOT-FOR-PUBLICATION**; a green technical run is not publication approval.
+Preview includes stale stable records for inspection, keeps their original dates, excludes drafts and marks the result **NOT FOR PUBLICATION**. Every preview HTML page has `noindex, nofollow`; the sitemap is empty. Keep preview on a private/restricted review environment. The Actions artifact is named **yesim-knowledge-preview-NOT-FOR-PUBLICATION-Linux** or **yesim-knowledge-preview-NOT-FOR-PUBLICATION-Windows**; a green technical run is not publication approval.
 
 ## Publication candidate after real source review
 
@@ -44,6 +44,8 @@ python scripts/check_site.py dist/site-release --report dist/release-site-check.
 ```
 
 Production commands require fresh, stable, public records with current verification and a fresh primary EN reference. Destinations must be absent or empty. They create HTML, clean Markdown, a metadata-preserving OKF copy, indexes, llms.txt, sitemap and manifest; they do not deploy anything. Referenced safe assets are copied; private/draft indexes are regenerated from selected records. `concept_id` is the bundle-relative path without `.md`; legacy Yesim `id` is preserved separately.
+
+Both Linux and Windows builds use forward slashes in web URLs and concept paths, explicit UTF-8 and LF output. CI checks both operating systems. The site checker rejects backslashes in canonical/hreflang, links, Markdown, OKF path fields, manifests and sitemap URLs. See [rebuilding an affected export](docs/publication.md#исправление-путей-в-сборках-windows).
 
 Actions can run the optional `release_check` workflow input after source review. It builds a candidate, never deploys to Yesim. Publish only the candidate site's contents, not the repository or preview. See [publication instructions](docs/publication.md), [maintenance](governance/maintenance.md) and [data model](governance/data-model.md).
 
